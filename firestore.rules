@@ -1,0 +1,14 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public read for patient schedule view.
+    // Writes are open for now (admin uses client PIN only).
+    // Before production: add Firebase Authentication and restrict writes, e.g.:
+    //   allow write: if request.auth != null && request.auth.token.admin == true;
+    match /doctors/{doctorId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+  }
+}
